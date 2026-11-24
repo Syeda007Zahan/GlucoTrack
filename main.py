@@ -17,3 +17,18 @@ print(glucose_readings)
 glucose_readings.append(6.0)
 print(glucose_readings)
 print(len(glucose_readings))
+def welcome_message():
+    print("Welcome to GlucoTrack!")
+
+welcome_message()
+
+
+def show_glucose(reading):
+    print("Your Glucose reading is:", reading)
+
+show_glucose(5.8)
+show_glucose(6.2)
+show_glucose(5.5)
+show_glucose(7.1)
+show_glucose(4.9)
+show_glucose(6.0)
