@@ -32,3 +32,11 @@ show_glucose(5.5)
 show_glucose(7.1)
 show_glucose(4.9)
 show_glucose(6.0)
+
+def calculate_average(readings):
+    return sum(readings)/len(readings)
+
+glucose_values = [5.8, 6.2, 5.5, 7.1, 4.9, 6.0]
+average = calculate_average(glucose_values)
+
+print("Average glucose:", round(average,2))
