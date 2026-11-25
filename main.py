@@ -40,3 +40,16 @@ glucose_values = [5.8, 6.2, 5.5, 7.1, 4.9, 6.0]
 average = calculate_average(glucose_values)
 
 print("Average glucose:", round(average,2))
+
+print("Individual glucose readings:")
+for reading in glucose_values:
+    print(reading)
+
+print ("Glucose reading check:")
+reading = 7.0
+if reading > 7.0:
+    print("Above example threshold")
+elif reading == 7.0:
+    print("Equal to example threshold")
+else:
+    print("Below example threshold")
