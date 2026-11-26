@@ -1,0 +1,146 @@
+GlucoTrack
+
+Blood Glucose Monitoring and Analysis System
+
+GlucoTrack is a Python-based application developed to record, store, visualize, and review blood glucose readings.
+
+
+
+The application provides a simple interface where users can enter glucose readings, calculate their average, view changes over time, and review their previous records.
+
+
+
+Main Features
+
+Add new glucose readings.
+
+Save readings using CSV file storage.
+
+Calculate the average glucose reading.
+
+Visualize glucose trends using a graph.
+
+View previous readings in a history table.
+
+Display information about the application.
+
+
+
+
+
+Technologies Used
+
+The project is developed using the following technologies:
+
+
+
+Python: Main programming language.
+
+Streamlit: Creates the graphical user interface.
+
+Pandas: Organizes and handles reading data.
+
+Matplotlib: Creates glucose trend visualizations.
+
+CSV: Stores glucose readings.
+
+Git: Tracks code changes and project development.
+
+
+
+
+
+\### Installation and Setup
+
+
+
+To run GlucoTrack on a Windows computer:
+
+
+
+1\. Install Python.
+
+2\. Open PowerShell in the project folder.
+
+3\. Create a virtual environment:
+
+
+
+&#x20;  `python -m venv .venv`
+
+
+
+4\. Activate the virtual environment:
+
+
+
+&#x20;  `.\\.venv\\Scripts\\Activate.ps1`
+
+
+
+5\. Install the required libraries:
+
+
+
+&#x20;  `python -m pip install -r requirements.txt`
+
+
+
+6\. Start the application:
+
+
+
+&#x20;  `python -m streamlit run app.py`
+
+
+
+
+
+\### How to Use
+
+
+
+1\. Start the application using the command shown above.
+
+2\. Enter a blood glucose reading in the input field.
+
+3\. Click the \*\*Add Reading\*\* button to save it.
+
+4\. View the average reading on the dashboard.
+
+5\. Check the glucose trend graph to see changes over time.
+
+6\. Review previously saved readings in the Reading History table.
+
+
+
+New readings are stored in `glucose\_readings.csv` so they can be loaded again when the application is restarted.
+
+
+
+
+
+\### Project Structure
+
+
+
+```text
+
+GlucoTrack/
+
+│
+
+├── app.py                  # Main Streamlit application
+
+├── main.py                 # Original command-line version
+
+├── glucose\_readings.csv    # Stored glucose readings
+
+├── cat\_glucotrack.png      # Application mascot image
+
+├── requirements.txt        # Required Python libraries
+
+├── README.md               # Project documentation
+
+└── .gitignore              # Files excluded from Git
+
