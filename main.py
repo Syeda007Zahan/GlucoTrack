@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 print("Welcome to GlucoTrack!")
 print("Blood Glucose Monitoring System")
 print("Your glucose data will be analyzed here.")
@@ -64,3 +65,9 @@ try:
     print("New average:", round(average, 2))
 except ValueError:
     print("Invalid Input! Please enter a number.")
+plt.plot(glucose_readings, marker="o")
+plt.title("Glucose Readings")
+plt.xlabel("Reading Number")
+plt.ylabel("Glucose Level")
+plt.grid(True)
+plt.show()
