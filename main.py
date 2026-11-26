@@ -46,8 +46,21 @@ def save_readings(readings):
         for reading in readings:
             writer.writerow([reading])
 
-glucose_values = [5.8, 6.2, 5.5, 7.1, 4.9, 6.0]
-save_readings(glucose_values)
+def load_readings():
+    readings = []
+    with open("glucose_readings.csv","r") as file:
+        reader = csv.reader(file)
+        next(reader)
+        for row in reader:
+            readings.append(float(row[0]))
+
+    return readings
+
+
+
+
+glucose_values = load_readings()
+
 average = calculate_average(glucose_values)
 
 print("Average glucose:", round(average,2))
@@ -69,13 +82,16 @@ try:
     reading = float(input("Enter your glucose reading:"))
     print("You entered:", reading)
     print("Data type:", type(reading))
-    glucose_readings.append(reading)
-    print("Updated readings:", glucose_readings)
-    average = sum(glucose_readings) /len(glucose_readings)
+
+    glucose_values.append(reading)
+    save_readings(glucose_values)    
+    print("Updated readings:", glucose_values)
+    average = sum(glucose_values) /len(glucose_values)
     print("New average:", round(average, 2))
+
 except ValueError:
     print("Invalid Input! Please enter a number.")
-plt.plot(glucose_readings, marker="o")
+plt.plot(glucose_values, marker="o")
 plt.title("Glucose Readings")
 plt.xlabel("Reading Number")
 plt.ylabel("Glucose Level")
