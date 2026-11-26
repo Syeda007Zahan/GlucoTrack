@@ -54,10 +54,13 @@ elif reading == 7.0:
 else:
     print("Below example threshold")
 
-reading = float(input("Enter your glucose reading: "))
-print("You entered:", reading)
-print("Data type:", type(reading))
-glucose_readings.append(reading)
-print("Updated readings:", glucose_readings)
-average = sum(glucose_readings) /len(glucose_readings)
-print("New average:", round(average,2))
+try:
+    reading = float(input("Enter your glucose reading:"))
+    print("You entered:", reading)
+    print("Data type:", type(reading))
+    glucose_readings.append(reading)
+    print("Updated readings:", glucose_readings)
+    average = sum(glucose_readings) /len(glucose_readings)
+    print("New average:", round(average, 2))
+except ValueError:
+    print("Invalid Input! Please enter a number.")
