@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import csv
 print("Welcome to GlucoTrack!")
 print("Blood Glucose Monitoring System")
 print("Your glucose data will be analyzed here.")
@@ -37,7 +38,16 @@ show_glucose(6.0)
 def calculate_average(readings):
     return sum(readings)/len(readings)
 
+
+def save_readings(readings):
+    with open("glucose_readings.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["Glucose Reading"])
+        for reading in readings:
+            writer.writerow([reading])
+
 glucose_values = [5.8, 6.2, 5.5, 7.1, 4.9, 6.0]
+save_readings(glucose_values)
 average = calculate_average(glucose_values)
 
 print("Average glucose:", round(average,2))
