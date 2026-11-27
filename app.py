@@ -12,6 +12,32 @@ st.set_page_config(
     layout="wide"
 )
 
+
+page = st.sidebar.radio(
+    "Navigation",
+    ["Dashboard", "About"]
+)
+
+if page == "About":
+    st.title("About GlucoTrack")
+
+    st.write("""
+    GlucoTrack is a blood glucose monitoring and analysis system.
+
+    It allows users to:
+    - Record glucose readings.
+    - Calculate average readings.
+    - View glucose trends.
+    - Review previous readings.
+
+    This application is designed for personal recordkeeping
+    and educational purposes. It does not provide medical
+    diagnosis or treatment advice.
+    """)
+
+    st.stop()
+
+
 st.markdown("""
 <style>
 .stApp {
@@ -21,6 +47,32 @@ st.markdown("""
 [data-testid="stSidebar"] {
     background-color: #101D35;
 }
+
+
+/* Make the collapsed sidebar button clearly visible */button[data-testid="stSidebarCollapsedControl"],[data-testid="stSidebarCollapsedControl"] button {    background: #2376D9 !important;    opacity: 1 !important;    border: 2px solid #FFFFFF !important;    border-radius: 10px !important;    width: 48px !important;    height: 48px !important;    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;    z-index: 999999 !important;}
+button[data-testid="stSidebarCollapsedControl"] svg,[data-testid="stSidebarCollapsedControl"] button svg {    color: white !important;    fill: white !important;    width: 26px !important;    height: 26px !important;}
+
+
+[data-testid="stSidebar"] label {
+    color: white !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] {
+    gap: 15px;
+}
+
+[data-testid="stSidebar"] .stRadio label p {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: white !important;
+}
+
+[data-testid="stSidebar"] .stRadio > label {
+    font-size: 20px !important;
+}
+
 
 h1, h2, h3 {
     color: #183B63;
@@ -203,22 +255,4 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-
-st.divider()
-
-st.header("About GlucoTrack")
-
-st.write("""
-GlucoTrack is a blood glucose monitoring and analysis system.
-
-It allows users to:
-- Record glucose readings.
-- Calculate average readings.
-- View glucose trends.
-- Review previous readings.
-
-This application is designed for personal recordkeeping
-and educational purposes. It does not provide medical
-diagnosis or treatment advice.
-""")
 
