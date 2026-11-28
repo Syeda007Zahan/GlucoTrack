@@ -181,7 +181,7 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
 fig.tight_layout()
-st.pyplot(fig, use_container_width=False)
+st.pyplot(fig, width="content")
 plt.close(fig)
 
 
@@ -213,7 +213,7 @@ with col1:
 
     st.dataframe(
         styled_history,
-        use_container_width=False,
+        width="content",
         hide_index=True,
         height=350,
         column_config={
