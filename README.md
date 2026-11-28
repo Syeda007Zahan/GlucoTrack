@@ -144,3 +144,51 @@ GlucoTrack/
 
 └── .gitignore              # Files excluded from Git
 
+
+
+## Installation and Setup
+
+1. Install Python on your computer.
+2. Open PowerShell in the GlucoTrack project folder.
+3. Create a virtual environment:
+
+   `python -m venv .venv`
+
+4. Activate the virtual environment:
+
+   `.\.venv\Scripts\Activate.ps1`
+
+5. Install the required libraries:
+
+   `python -m pip install -r requirements.txt`
+
+6. Start the application:
+
+   `python -m streamlit run app.py`
+
+
+
+## How to Use
+
+1. Launch the application using Streamlit.
+2. Open the application in your web browser.
+3. Enter a glucose reading in the input field.
+4. Click the **Add Reading** button to save it.
+5. View the average glucose reading on the dashboard.
+6. Check the glucose trend graph to see changes over time.
+7. Review previous readings in the Reading History table.
+8. Select **About** in the navigation section to learn about the application.
+
+All readings are stored in the `glucose_readings.csv` file.
+
+
+
+## Purpose and Limitations
+
+GlucoTrack is designed for personal glucose recordkeeping and educational purposes.
+
+The application helps users store readings, calculate averages, and visualize glucose trends.
+
+It does not provide medical diagnosis, treatment recommendations, or professional medical advice.
+
+The application does not connect to a medical device or use a trained AI model.
