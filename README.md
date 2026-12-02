@@ -146,6 +146,21 @@ GlucoTrack/
 
 
 
+
+
+How the Application Works
+The application is mainly managed through app.py, which creates the Streamlit interface and connects the different features.
+
+Streamlit displays the Dashboard and About pages and handles user interactions.
+When a user enters a glucose reading, the application adds it to the reading list.
+The save_readings() function stores the readings in glucose_readings.csv.
+The load_readings() function loads previously saved readings when the application starts.
+Pandas organizes the reading data for the history table.
+Matplotlib creates the glucose trend graph.
+The average reading is calculated using Python.
+These components work together to allow users to enter, save, calculate, and visualize glucose readings.
+
+
 ## Installation and Setup
 
 1. Install Python on your computer.
