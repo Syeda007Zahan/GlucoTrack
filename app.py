@@ -15,7 +15,7 @@ st.set_page_config(
 
 page = st.sidebar.radio(
     "Navigation",
-    ["Dashboard", "About"]
+    ["Dashboard", "Reading History", "About"]
 )
 
 if page == "About":
@@ -133,10 +133,12 @@ glucose_values = st.session_state.glucose_values
 
 
 
-col1, col2, empty_col = st.columns([1.2, 0.6, 2.2])
+if page == "Dashboard":
 
-with col1:
-    new_reading = st.number_input(
+    col1, col2, empty_col = st.columns([1.2, 0.6, 2.2])
+
+    with col1:
+        new_reading = st.number_input(
         "Enter a new glucose reading:",
         min_value=0.0,
         step=0.1
@@ -148,84 +150,67 @@ with col1:
         save_readings(glucose_values)
         st.success("New reading added!")
 
-with col2:
-    average = sum(glucose_values) / len(glucose_values)
-    st.metric("Average Reading", round(average, 2))
+    with col2:
+        average = sum(glucose_values) / len(glucose_values)
+        st.metric("Average Reading", round(average, 2))
 
-st.write("Your recorded readings:")
-st.text(str(glucose_values))
-
-
+    st.write("Your recorded readings:")
+    st.text(str(glucose_values))
 
 
-st.subheader("Glucose Trend")
+    st.subheader("Glucose Trend")
 
+    fig, ax = plt.subplots(figsize=(5, 2.5))
 
-fig, ax = plt.subplots(figsize=(5, 2.5))
+    ax.plot(
+        range(1, len(glucose_values) + 1),
+        glucose_values,
+        color="#2376D9",
+        marker="o",
+        markersize=7,
+        linewidth=2.5
+    )
 
-ax.plot(
-    range(1, len(glucose_values) + 1),
-    glucose_values,
-    color="#2376D9",
-    marker="o",
-    markersize=7,
-    linewidth=2.5
-)
+    ax.set_xlabel("Reading Number")
+    ax.set_ylabel("Glucose Level (mmol/L)")
+    ax.set_title("Glucose Trend", fontsize=15, fontweight="bold")
 
-ax.set_xlabel("Reading Number")
-ax.set_ylabel("Glucose Level (mmol/L)")
-ax.set_title("Glucose Trend", fontsize=15, fontweight="bold")
+    ax.grid(True, linestyle="--", alpha=0.25)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
 
-ax.grid(True, linestyle="--", alpha=0.25)
-ax.spines["top"].set_visible(False)
-ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    st.pyplot(fig, width="content")
+    plt.close(fig)
 
-fig.tight_layout()
-st.pyplot(fig, width="content")
-plt.close(fig)
-
-
-st.subheader("📋 Reading History")
-
-history_data = pd.DataFrame({
-    "Reading Number": range(1, len(glucose_values) + 1),
-    "Glucose Reading (mmol/L)": glucose_values
-})
-
-history_data["Glucose Reading (mmol/L)"] = history_data[
-    "Glucose Reading (mmol/L)"
-].map(lambda value: f"{value:.1f}")
+  
 
 
 
-col1, col2 = st.columns([1.2, 1])
 
+if page == "Reading History":
+    st.title("📋 Reading History")
+    st.write("Review your previous glucose readings.")
 
-with col1:
-    styled_history = (
-    history_data.rename(columns={"Reading Number": "No."})
-    .style
-    .set_properties(**{"text-align": "center"})
-    .set_table_styles([
-        {"selector": "th", "props": [("text-align", "center")]}
-    ])
-)
+    history_data = pd.DataFrame({
+        "Reading Number": range(1, len(glucose_values) + 1),
+        "Glucose Reading (mmol/L)": glucose_values
+    })
 
+    history_data["Glucose Reading (mmol/L)"] = history_data[
+        "Glucose Reading (mmol/L)"
+    ].map(lambda value: f"{value:.1f}")
+
+    st.write("Readings:", glucose_values)
     st.dataframe(
-        styled_history,
+        history_data,
         width="content",
         hide_index=True,
-        height=350,
-        column_config={
-            "No.": st.column_config.NumberColumn(
-                width="small"
-            ),
-            "Glucose Reading (mmol/L)": st.column_config.NumberColumn(
-                width="medium",
-                format="%.1f"
-            )
-        }
+        height=350
     )
+
+    st.stop()
+
 
 
 with col2:
