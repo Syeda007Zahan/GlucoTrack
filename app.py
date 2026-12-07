@@ -154,6 +154,46 @@ if page == "Dashboard":
         average = sum(glucose_values) / len(glucose_values)
         st.metric("Average Reading", round(average, 2))
 
+
+    # Latest Glucose Reading
+    latest_reading = glucose_values[-1]
+
+    st.subheader("Latest Glucose Reading")
+
+    # Visual status indicator
+    if latest_reading < 3.9:
+        status = "Below Reference Range"
+        status_color = "#FFC107"
+    elif latest_reading <= 7.8:
+        status = "In Reference Range"
+        status_color = "#28A745"
+    else:
+        status = "Above Reference Range"
+        status_color = "#DC3545"
+
+    st.markdown(
+        f"""
+        <div style="
+            background-color: #F8FAFC;
+            padding: 25px;
+            border-radius: 18px;
+            border: 2px solid {status_color};
+            text-align: center;
+        ">
+            <h2 style="color: #2376D9;">
+                {latest_reading:.1f} mmol/L
+            </h2>
+            <h3 style="color: {status_color};">
+                ● {status}
+            </h3>
+            <p style="color: #64748B;">
+                Latest recorded glucose reading
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
     st.write("Your recorded readings:")
     st.text(str(glucose_values))
 
